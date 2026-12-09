@@ -23,6 +23,16 @@
           "maxLength": 120,
           "description": "Location where the item was found (발견 장소)"
         },
+        "finderName": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Name of the person who found and registered the item (습득자 이름)"
+        },
+        "finderContact": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Contact details or affiliation of the finder (습득자 연락처/소속)"
+        },
         "status": {
           "type": "string",
           "enum": ["보관중", "반환 완료"],

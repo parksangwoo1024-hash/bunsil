@@ -47,6 +47,8 @@ service cloud.firestore {
         'itemName',
         'category',
         'foundLocation',
+        'finderName',
+        'finderContact',
         'status',
         'ownerId',
         'createdAt',
@@ -56,6 +58,8 @@ service cloud.firestore {
       && data.itemName is string && data.itemName.size() >= 1 && data.itemName.size() <= 100
       && data.category is string && data.category.size() >= 1 && data.category.size() <= 50
       && data.foundLocation is string && data.foundLocation.size() >= 1 && data.foundLocation.size() <= 120
+      && (!('finderName' in data) || (data.finderName is string && data.finderName.size() <= 60))
+      && (!('finderContact' in data) || (data.finderContact is string && data.finderContact.size() <= 100))
       && data.status is string && data.status in ['보관중', '반환 완료']
       && data.ownerId is string && isValidId(data.ownerId)
       && data.createdAt is timestamp
